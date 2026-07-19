@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react'
 
+// 🌐 URL Oficial do seu Backend no Render (Sem a barra / no final)
+const API_URL = 'https://pet-shop-mania.onrender.com'
+
 function App() {
   const [agendamentos, setAgendamentos] = useState([])
   const [pets, setPets] = useState([])
@@ -23,19 +26,19 @@ function App() {
   const [formDate, setFormDate] = useState('')
   const [formPrice, setFormPrice] = useState('')
 
-  // Buscas na API
+  // Buscas na API real na Nuvem
   const buscarAgendamentos = async () => {
-    const res = await fetch('http://localhost:5000/agendamentos')
+    const res = await fetch(`${API_URL}/agendamentos`)
     setAgendamentos(await res.json())
   }
 
   const buscarPets = async () => {
-    const res = await fetch('http://localhost:5000/pets')
+    const res = await fetch(`${API_URL}/pets`)
     setPets(await res.json())
   }
 
   const buscarClientes = async () => {
-    const res = await fetch('http://localhost:5000/clientes')
+    const res = await fetch(`${API_URL}/clientes`)
     setClientes(await res.json())
   }
 
@@ -51,7 +54,7 @@ function App() {
   const cadastrarCliente = async (e) => {
     e.preventDefault()
     if (!cliName || !cliEmail || !cliPhone || !cliCpf) return alert("Preencha tudo!")
-    const res = await fetch('http://localhost:5000/clientes', {
+    const res = await fetch(`${API_URL}/clientes`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: cliName, email: cliEmail, phone: cliPhone, cpf: cliCpf })
@@ -66,7 +69,7 @@ function App() {
   const cadastrarPet = async (e) => {
     e.preventDefault()
     if (!petName || !petSpecies || !petBreed || !petAge || !petOwner) return alert("Preencha tudo!")
-    const res = await fetch('http://localhost:5000/pets', {
+    const res = await fetch(`${API_URL}/pets`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: petName, species: petSpecies, breed: petBreed, age: Number(petAge), owner: petOwner })
@@ -81,7 +84,7 @@ function App() {
   const criarAgendamento = async (e) => {
     e.preventDefault()
     if (!formPet || !formService || !formDate || !formPrice) return alert("Preencha tudo!")
-    const res = await fetch('http://localhost:5000/agendamentos', {
+    const res = await fetch(`${API_URL}/agendamentos`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ pet: formPet, service: formService, date: formDate, price: Number(formPrice) })
@@ -93,7 +96,7 @@ function App() {
   }
 
   const alterarStatus = async (id) => {
-    const res = await fetch(`http://localhost:5000/agendamentos/${id}/status`, {
+    const res = await fetch(`${API_URL}/agendamentos/${id}/status`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: 'Finalizado' })
@@ -104,11 +107,10 @@ function App() {
   return (
     <div className="min-h-screen bg-[#F4F6F9] font-sans text-gray-800 antialiased">
       
-      {/* HEADER SUPERIOR INSPIRADO NA PETZ (Azul Escuro + Amarelo) */}
+      {/* HEADER SUPERIOR INSPIRADO NA PETZ */}
       <header className="bg-[#002C6C] shadow-lg sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
           
-          {/* Logo Customizado com Ícone SVG */}
           <div className="flex items-center gap-3">
             <div className="bg-[#FFD000] p-2.5 rounded-2xl shadow-inner flex items-center justify-center transform rotate-3">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#002C6C" className="w-7 h-7">
@@ -123,16 +125,14 @@ function App() {
             </div>
           </div>
 
-          {/* Badge de Status da Conexão */}
           <div className="flex items-center gap-2 bg-[#001F52] px-4 py-2 rounded-full border border-blue-900 shadow-sm">
             <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
-            <span className="text-xs font-bold text-blue-100 uppercase tracking-widest">Servidor Conectado</span>
+            <span className="text-xs font-bold text-blue-100 uppercase tracking-widest">Servidor em Nuvem ativo</span>
           </div>
 
         </div>
       </header>
 
-      {/* BANNER DE BOAS-VINDAS ESTILO PORTAL COGNITIVO */}
       <div className="bg-[#FFD000] text-[#002C6C] font-bold text-center py-2 text-sm px-4 shadow-sm">
         ✨ Tudo que o pet precisa em um só lugar. Gerenciamento unificado da Geração P! ✨
       </div>
@@ -209,7 +209,6 @@ function App() {
               {agendamentos.map((agenda) => (
                 <div key={agenda._id} className="bg-white border-b-4 border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between relative overflow-hidden group">
                   
-                  {/* Detalhe de cor lateral dinâmico baseado no status */}
                   <div className={`absolute top-0 left-0 bottom-0 w-1.5 ${agenda.status === 'Finalizado' ? 'bg-green-500' : 'bg-[#FFD000]'}`}></div>
                   
                   <div className="pl-2">
@@ -227,7 +226,6 @@ function App() {
                       <p>📌 <strong className="text-[#002C6C]">Serviço:</strong> {agenda.service}</p>
                       <p>⏰ <strong className="text-[#002C6C]">Horário:</strong> {new Date(agenda.date).toLocaleDateString('pt-BR')} às {new Date(agenda.date).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</p>
                       
-                      {/* Box do Tutor */}
                       <div className="mt-3 bg-blue-50/50 border border-blue-50 p-3 rounded-xl text-xs text-slate-700 flex items-center gap-2">
                         <span className="text-base">👤</span>
                         <div>
