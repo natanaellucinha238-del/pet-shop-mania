@@ -1,0 +1,118 @@
+### Rota de Teste (Apenas para ver se a API responde)
+GET http://localhost:5000/
+
+###
+
+### 🐾 Criar um Novo Pet (POST)
+POST http://localhost:5000/pets
+Content-Type: application/json
+
+{
+  "name": "Baleia",
+  "species": "Cachorro",
+  "breed": "Golden Retriever",
+  "age": 3,
+  "ownerName": "Natanael"
+}
+
+###
+
+### 📋 Listar Todos os Pets (GET)
+GET http://localhost:5000/pets
+
+### ... (mantenha os testes antigos aqui e adicione os novos abaixo separado por ###)
+
+###
+
+### 🔄 Atualizar um Pet Específico (PUT)
+PUT http://localhost:5000/pets/6a5bd39952d366327cec46f9
+Content-Type: application/json
+
+{
+  "name": "Baleia Atualizado",
+  "age": 4
+}
+
+###
+
+### ❌ Deletar um Pet Específico (DELETE)
+DELETE http://localhost:5000/pets/6a5ce37ce56d697fbb605040
+###
+
+### 🔍 Buscar um Pet Específico pelo ID (GET)
+GET http://localhost:5000/pets/6a5ce7423c921c2b20bb708c
+###
+
+### 🧑 Cadastrar um Novo Cliente (POST)
+POST http://localhost:5000/clientes
+Content-Type: application/json
+
+{
+  "name": "Natanael",
+  "phone": "11999999999",
+  "email": "natanael@email.com",
+  "cpf": "123.456.789-00"
+}
+
+###
+
+### 📋 Listar Todos os Clientes (GET)
+GET http://localhost:5000/clientes
+
+### 🐾 Criar um Novo Pet com Dono Vinculado (POST)
+POST http://localhost:5000/pets
+Content-Type: application/json
+
+{
+  "name": "Baleia com Dono",
+  "species": "Cachorro",
+  "breed": "Golden Retriever",
+  "age": 3,
+  "owner": "6a5cebf056a3b8489908c43c"
+}
+###
+
+### 📅 Criar um Agendamento (POST)
+POST http://localhost:5000/agendamentos
+Content-Type: application/json
+
+{
+  "pet": "6a5cf81a8e9a1871da128294",
+  "service": "Banho e Tosa Completa",
+  "date": "2026-07-25T14:30:00Z",
+  "price": 85.50
+}
+
+###
+
+### 📋 Listar Todos os Agendamentos (GET)
+GET http://localhost:5000/agendamentos
+
+### 🔄 Atualizar Status do Agendamento (PATCH)
+PATCH http://localhost:5000/agendamentos/6a5cf83d8e9a1871da128295/status
+Content-Type: application/json
+
+{
+  "status": "Finalizado"
+}
+
+### ❌ Apagar Pet Antigo 1
+DELETE http://localhost:5000/pets/6a5bd38552d366327cec46f8
+
+### ❌ Apagar Pet Antigo 2
+DELETE http://localhost:5000/pets/6a5bd39952d366327cec46f9
+
+### ❌ Apagar Pet Antigo 3
+DELETE http://localhost:5000/pets/6a5ce2fee56d697fbb60503d
+
+### ❌ Apagar Pet Antigo 4
+DELETE http://localhost:5000/pets/6a5ce316e56d697fbb60503e
+
+### ❌ Apagar Pet Antigo 5
+DELETE http://localhost:5000/pets/6a5ce32ee56d697fbb60503f
+
+### ❌ Apagar Pet Antigo 6
+DELETE http://localhost:5000/pets/6a5ce7423c921c2b20bb708c
+
+
+

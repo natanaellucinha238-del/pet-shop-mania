@@ -1,0 +1,11 @@
+# Ignorar dependências pesadas
+backend/node_modules/
+frontend/node_modules/
+
+# Ignorar pastas de compilação
+frontend/dist/
+
+# Ignorar arquivos de configuração local e senhas
+backend/.env
+.DS_Store
+Thumbs.db

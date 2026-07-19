@@ -2,21 +2,16 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
-// 1. IMPORTANTE: Importando a função de conexão que criamos no outro arquivo
 const connectDatabase = require('./database/db');
+const routes = require('./routes'); // 1. Importando as rotas novas
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(routes); // 2. Avisando ao Express para usar as rotas
 
-// 2. IMPORTANTE: Chamando a função para ligar o banco de dados
 connectDatabase();
-
-// Rota de teste
-app.get('/', (request, response) => {
-  return response.json({ message: "Bem-vindo à API do Pet Shop Mania! 🐾" });
-});
 
 const PORT = process.env.PORT || 3001;
 
